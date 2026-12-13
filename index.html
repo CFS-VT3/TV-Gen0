@@ -3,231 +3,252 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[THPT VŨNG TÀU CONFESSION] ĐƠN ĐĂNG KÝ TUYỂN THÀNH VIÊN THẾ HỆ ĐẦU (GEN 0)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <title>[THPT Vũng Tàu Confession] Đơn Tuyển Thành Viên Gen 0</title>
   <style>
     :root {
-      --primary: #0033FF;
-      --primary-hover: #0024CC;
-      --primary-soft: rgba(0, 51, 255, 0.08);
-      --card-bg: rgba(255, 255, 255, 0.96);
-      --text-main: #1E2433;
-      --text-muted: #5A647A;
-      --border-color: #DCE2F0;
-      --danger: #E11D48;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      /* === CHỈNH ẢNH BACKGROUND & BANNER TẠI ĐÂY === */
+      --bg-image: none;
+      --bg-position: center center;
+      --bg-size: cover;
+      --bg-overlay: rgba(240, 245, 255, 0.84);
+
+      --banner-image: none;
+      --banner-height: 165px;
+      --banner-position: center center;
+
+      /* === BẢNG MÀU === */
+      --bg-top: #eff4ff;
+      --bg-bottom: #e2ebff;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --navy: #1e3a8a;
+      --navy-hover: #172d6b;
+      --accent: #2563eb;
+      --accent-soft: #eef3ff;
+      --border: #d6e2f8;
+      --input-bg: #f8faff;
+      --success-bg: #eff6ff;
+      --success-text: #1e3a8a;
+      --danger-text: #be123c;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      font-family: 'Be Vietnam Pro', sans-serif;
-      color: var(--text-main);
+      margin: 0;
       min-height: 100vh;
-      line-height: 1.6;
-      padding: 24px 14px 60px;
-      /* Đặt ảnh nền bạn gửi tên là bg-usagi.jpg cùng thư mục với index.html */
-      background-color: #FCF7D8;
-      background-image: url('bg-usagi.jpg');
-      background-size: 380px auto;
-      background-repeat: repeat;
-      background-attachment: fixed;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 16px 48px;
+      color: var(--text-main);
       position: relative;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.09), transparent 42%),
+        radial-gradient(circle at 88% 90%, rgba(30, 58, 138, 0.09), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
     }
 
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(255, 252, 235, 0.36);
-      backdrop-filter: blur(1px);
+      z-index: -2;
+      background-image: var(--bg-image);
+      background-position: var(--bg-position);
+      background-size: var(--bg-size);
+      background-repeat: no-repeat;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
       z-index: -1;
+      background: var(--bg-overlay);
+      pointer-events: none;
     }
 
     .container {
+      width: 100%;
       max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .media-bar {
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px dashed var(--primary);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    .media-bar span {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .media-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn-mini {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(0, 51, 255, 0.25);
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-family: inherit;
-    }
-
-    .btn-mini:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    /* Ảnh đầu Form */
-    .form-banner {
-      width: 100%;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      background: linear-gradient(135deg, #0033FF 0%, #3B82F6 100%);
-      position: relative;
-      min-height: 170px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .form-banner img {
-      width: 100%;
-      max-height: 280px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .banner-fallback {
-      padding: 32px 24px;
-      text-align: center;
-      color: #fff;
-    }
-
-    .banner-fallback h2 {
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .banner-fallback p {
-      font-size: 14px;
-      opacity: 0.92;
-      margin-top: 6px;
     }
 
     .card {
       background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      padding: 24px 26px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.07);
+      overflow: hidden;
     }
 
-    .card-top {
-      border-top: 8px solid var(--primary);
-    }
-
-    .form-title {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.35;
-      margin-bottom: 14px;
-    }
-
-    .intro-text p {
-      margin-bottom: 12px;
-      font-size: 15px;
-      color: #242C3D;
-    }
-
-    .sub-block {
-      margin-top: 14px;
-    }
-
-    .sub-block h3 {
-      font-size: 15.5px;
+    .hero-banner {
+      width: calc(100% + 52px);
+      height: var(--banner-height);
+      margin: -28px -26px 22px -26px;
+      background-color: var(--accent-soft);
+      background-image: var(--banner-image);
+      background-position: var(--banner-position);
+      background-size: cover;
+      background-repeat: no-repeat;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--navy);
+      font-size: 13px;
       font-weight: 700;
+    }
+
+    body.has-banner .hero-banner::before {
+      content: none;
+    }
+
+    .hero-banner:not([data-empty="false"])::before {
+      content: "Banner Gen 0 (gắn ảnh qua --banner-image)";
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--navy);
+      border: 1px solid #cddcfb;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.3;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    h2.section-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .notice-box {
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid #c9dafc;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .intro-prose p {
+      margin: 0 0 12px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    .info-box {
+      background: #f6f9ff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+
+    .info-box h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .info-box li {
+      margin-bottom: 7px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .info-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label.q-label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.5;
       margin-bottom: 8px;
       color: var(--text-main);
     }
 
-    .sub-block ul {
-      padding-left: 22px;
-      font-size: 14.5px;
-      color: #242C3D;
+    .req {
+      color: var(--danger-text);
+      margin-left: 2px;
     }
 
-    .sub-block li {
-      margin-bottom: 6px;
-    }
-
-    /* Section Header */
-    .section-card {
-      background: var(--primary);
-      color: #fff;
-      border-radius: var(--radius-lg);
-      padding: 18px 24px;
-      box-shadow: 0 8px 20px rgba(0, 51, 255, 0.25);
-    }
-
-    .section-card h2 {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-    }
-
-    .section-sub {
-      margin-top: 6px;
-      font-size: 14px;
-      font-style: italic;
-      opacity: 0.95;
-    }
-
-    .question-title {
-      display: block;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 12px;
-    }
-
-    .required {
-      color: var(--danger);
-      margin-left: 3px;
-    }
-
-    .field-note {
+    .opt-tag {
+      font-weight: 500;
       font-size: 13px;
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-left: 4px;
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 8px;
+    }
+
+    .brief-box {
+      background: #f8faff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      font-size: 13.8px;
+      line-height: 1.62;
+      color: var(--text-main);
+    }
+
+    .brief-box p {
+      margin: 0 0 8px;
+    }
+
+    .brief-box p:last-child {
+      margin-bottom: 0;
     }
 
     input[type="text"],
@@ -236,840 +257,614 @@
     input[type="url"],
     textarea {
       width: 100%;
-      padding: 11px 14px;
-      font-size: 15px;
-      font-family: inherit;
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-md);
-      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--input-bg);
       color: var(--text-main);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      font-size: 14.5px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"] {
+      padding: 12px 15px;
+    }
+
+    textarea {
+      min-height: 120px;
+      padding: 13px 15px;
+      line-height: 1.6;
+      resize: vertical;
     }
 
     input:focus,
     textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
     }
 
-    textarea {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .option-list {
-      display: flex;
-      flex-direction: column;
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
 
-    .option-item {
+    .radio-option {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
-      border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-md);
-      background: #fff;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--input-bg);
       cursor: pointer;
-      transition: all 0.18s ease;
-      font-size: 15px;
-    }
-
-    .option-item:hover {
-      border-color: var(--primary);
-      background: #F7FAFF;
-    }
-
-    .option-item input[type="radio"],
-    .option-item input[type="checkbox"] {
-      accent-color: var(--primary);
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .option-item.selected {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      font-weight: 600;
-    }
-
-    .option-item.disabled-opt {
-      opacity: 0.45;
-      cursor: not-allowed;
-      background: #F1F5F9;
-    }
-
-    .other-input {
-      margin-top: 10px;
-    }
-
-    .sample-box {
-      background: #F4F7FF;
-      border: 1px solid #C8D6FA;
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 14px;
       font-size: 14.5px;
-      color: #1F2937;
-    }
-
-    .sample-box p {
-      margin-bottom: 10px;
-    }
-
-    .sample-box ul {
-      padding-left: 20px;
-      margin-top: 6px;
-    }
-
-    .upload-box {
-      border: 1.5px dashed var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      background: #FAFBFD;
-    }
-
-    .upload-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 8px;
-    }
-
-    .form-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .btn-group-right {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 13px 26px;
-      font-size: 15.5px;
-      font-weight: 700;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      font-family: inherit;
-      box-shadow: 0 8px 18px rgba(0, 51, 255, 0.28);
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--text-main);
-      border: 1.5px solid var(--border-color);
-      padding: 11px 20px;
-      font-size: 14px;
       font-weight: 600;
-      border-radius: var(--radius-md);
+      transition: all 0.18s ease;
+    }
+
+    .radio-option:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .radio-option input[type="radio"] {
+      accent-color: var(--navy);
+      width: 17px;
+      height: 17px;
+      margin: 0;
       cursor: pointer;
-      font-family: inherit;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .btn-clear {
-      background: transparent;
-      color: var(--text-muted);
-      border: 1px solid transparent;
-      padding: 10px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .btn-clear:hover {
-      color: var(--danger);
-    }
-
-    #thankYouCard {
+    .role-panel {
       display: none;
     }
 
-    .badge-ok {
-      display: inline-block;
-      background: #DCFCE7;
-      color: #166534;
-      font-size: 13px;
+    .role-panel.active {
+      display: block;
+      animation: fadeUp 0.22s ease;
+    }
+
+    button.btn-submit {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%);
+      color: #ffffff;
+      font-size: 15.5px;
       font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(30, 58, 138, 0.22);
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .hidden {
-      display: none !important;
+    button.btn-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(30, 58, 138, 0.28);
     }
 
-    @media (max-width: 600px) {
-      .card {
-        padding: 18px 16px;
+    button.btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .error-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: var(--danger-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .success-card {
+      display: none;
+      text-align: center;
+      padding: 36px 28px;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #c7d9ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .success-message {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-main);
+      white-space: pre-line;
+      text-align: center;
+    }
+
+    .btn-ghost {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent-soft);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 22px 18px; border-radius: 18px; }
+      .hero-banner {
+        width: calc(100% + 36px);
+        margin: -22px -18px 18px -18px;
+        height: calc(var(--banner-height) * 0.85);
       }
-      .form-title {
-        font-size: 19px;
-      }
-      .form-actions {
-        flex-direction: column-reverse;
-        align-items: stretch;
-      }
-      .btn-group-right {
-        flex-direction: column;
-      }
+      .radio-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 21px; }
     }
   </style>
 </head>
 <body>
-
   <div class="container">
-    <!-- Thanh xem trước ảnh nhanh (ẩn khi xuất bản) -->
-    <div class="media-bar" id="mediaBar">
-      <span>🖼️ Xem trước nhanh ảnh đầu form & ảnh nền:</span>
-      <div class="media-actions">
-        <button type="button" class="btn-mini" onclick="document.getElementById('headerInput').click()">Chọn ảnh đầu form</button>
-        <button type="button" class="btn-mini" onclick="document.getElementById('bgInput').click()">Chọn ảnh nền</button>
-        <button type="button" class="btn-mini" onclick="document.getElementById('mediaBar').style.display='none'">Ẩn thanh này</button>
-        <input type="file" id="headerInput" accept="image/*" class="hidden" onchange="previewImage(this, 'header')">
-        <input type="file" id="bgInput" accept="image/*" class="hidden" onchange="previewImage(this, 'bg')">
-      </div>
-    </div>
+    <div id="formContainer">
+      <form id="gen0Form" novalidate>
+        <!-- PHẦN 1: MỞ ĐƠN & LIÊN HỆ -->
+        <section class="card">
+          <div id="heroBanner" class="hero-banner" aria-hidden="true"></div>
+          <span class="pill">THPT VŨNG TÀU CONFESSION • GEN 0</span>
+          <h1>[THPT VŨNG TÀU CONFESSION] CHÍNH THỨC MỞ ĐƠN TUYỂN THÀNH VIÊN GEN 0</h1>
 
-    <!-- ẢNH ĐẦU FORM -->
-    <div class="form-banner">
-      <!-- Đặt file ảnh đầu form tên là banner-header.jpg cùng thư mục index.html -->
-      <img src="banner-header.jpg" alt="Ảnh đầu form THPT Vũng Tàu Confession" id="headerImg"
-           onerror="this.style.display='none'; document.getElementById('bannerFallback').style.display='block';">
-      <div class="banner-fallback" id="bannerFallback" style="display: none;">
-        <h2>[THPT VŨNG TÀU CONFESSION]</h2>
-        <p>ĐƠN ĐĂNG KÝ TUYỂN THÀNH VIÊN THẾ HỆ ĐẦU (GEN 0)</p>
-      </div>
-    </div>
-
-    <form id="gen0Form">
-
-      <!-- PHẦN 1: MỞ ĐẦU + EMAIL + THÔNG TIN CÁ NHÂN - NGUYỆN VỌNG - CAM KẾT -->
-      <div id="stepGeneral" style="display: flex; flex-direction: column; gap: 14px;">
-
-        <div class="card card-top">
-          <h1 class="form-title">[THPT VŨNG TÀU CONFESSION] ĐƠN ĐĂNG KÝ TUYỂN THÀNH VIÊN THẾ HỆ ĐẦU (GEN 0)</h1>
-
-          <div class="intro-text">
-            <p>Chào các bạn học sinh thân mến của đại gia đình <strong>VT3</strong>! 💙</p>
-            <p>Bạn có những góc nhìn thú vị về đời sống học đường, yêu thích sáng tạo nội dung, đam mê nhiếp ảnh – thiết kế hay tự tin tỏa sáng trước ống kính? <strong>THPT Vũng Tàu Confession</strong> mở đơn tuyển những thành viên <strong>thế hệ đầu tiên (Gen 0)</strong> — những người sẽ cùng nhau đặt viên gạch đầu tiên, định hình bản sắc, văn hóa và cách vận hành cho một kênh kết nối mới hoàn toàn của học sinh toàn trường.</p>
-            <p>Nếu bạn muốn thử sức ở một môi trường trẻ trung, chủ động và tự tay tạo nên những sản phẩm truyền thông đầu tiên cho các vị trí <strong>Photo – Model – Writer – Designer</strong>, đây chính là nơi dành cho bạn!</p>
-            <p>Đây không chỉ là nơi giúp bạn rèn luyện kỹ năng truyền thông thực tế, làm việc nhóm chuyên nghiệp mà còn là cơ hội để cùng nhau lưu giữ những khoảnh khắc thanh xuân rực rỡ và xây dựng một không gian kết nối văn minh, tích cực cho học sinh toàn trường.</p>
+          <div class="intro-prose">
+            <p><strong>Chào các VT3-ers thân mến! 💙</strong></p>
+            <p>Bạn có góc nhìn thú vị về đời sống học đường, đam mê viết lách, yêu thích nhiếp ảnh – thiết kế hay tự tin tỏa sáng trước ống kính? THPT Vũng Tàu Confession chính thức mở đơn tìm kiếm những thành viên thế hệ đầu tiên (<strong>Gen 0</strong>) — những "mảnh ghép" tiên phong cùng nhau đặt viên gạch nền móng, định hình bản sắc và vận hành kênh kết nối mới toanh dành cho học sinh toàn trường.</p>
+            <p>Nếu bạn đang tìm kiếm một môi trường trẻ trung, năng động để tự tay tạo nên những sản phẩm truyền thông đầu tiên ở các vị trí <strong>Photo – Model – Writer – Designer</strong>, thì đây chính là sân chơi dành cho bạn!</p>
+            <p>Gia nhập nhà chung Gen 0, bạn không chỉ được cọ xát kỹ năng truyền thông thực tế và làm việc nhóm chuyên nghiệp, mà còn có cơ hội lưu giữ những khoảnh khắc thanh xuân rực rỡ, cùng nhau xây dựng một không gian chia sẻ văn minh, tích cực cho đại gia đình VT3.</p>
           </div>
 
-          <div class="sub-block">
+          <div class="info-box">
             <h3>📌 Thông tin đợt tuyển Gen 0:</h3>
             <ul>
               <li><strong>Đối tượng:</strong> Học sinh đang theo học tại Trường THPT Vũng Tàu.</li>
-              <li><strong>Quy trình tuyển chọn:</strong> Có 2 vòng</li>
+              <li><strong>Các vị trí ứng tuyển:</strong> Photo – Model – Writer – Designer.</li>
+              <li><strong>Quy trình tuyển chọn:</strong> Gồm 02 vòng (<em>Vòng 1: Đơn đăng ký | Vòng 2: Phỏng vấn</em>).</li>
+              <li><strong>Thời hạn mở đơn:</strong> [20-12-2026] – [ 28-12-2026].</li>
             </ul>
           </div>
 
-          <div class="sub-block">
-            <h3>⚠️ Lưu ý trước khi điền đơn:</h3>
+          <div class="info-box">
+            <h3>⚠️ Lưu ý nhỏ trước khi điền đơn:</h3>
             <ul>
-              <li>Bạn có thể đăng ký <strong>tối đa 02 vị trí</strong> (01 nguyện vọng chính và 01 nguyện vọng phụ).</li>
-              <li>Với các vị trí <strong>Photo, Model, Designer</strong>, bạn nhớ chuẩn bị sẵn link Google Drive chứa ảnh/sản phẩm cá nhân và bật chế độ <strong>Bất kỳ ai có đường liên kết đều xem được</strong>.</li>
-              <li>Vì là thế hệ đầu tiên, tụi mình tìm kiếm sự chân thành, trách nhiệm và tinh thần xây dựng hơn là sự cầu kỳ hình thức. Hãy trả lời thật tự nhiên bằng chính góc nhìn của bạn!</li>
+              <li>Bạn có thể đăng ký tối đa <strong>01 vị trí</strong>.</li>
+              <li>Với các vị trí <strong>Photo, Model, Designer</strong>, nhớ chuẩn bị sẵn link Google Drive chứa ảnh hoặc sản phẩm cá nhân và bật quyền <strong>"Bất kỳ ai có đường liên kết đều xem được"</strong> nhé!</li>
+              <li>Vì là thế hệ đầu tiên, tụi mình đề cao sự chân thành, tinh thần trách nhiệm và nhiệt huyết xây dựng hơn là sự cầu kỳ, hoa mỹ. Cứ thoải mái chia sẻ bằng chính góc nhìn tự nhiên nhất của bạn!</li>
             </ul>
           </div>
-        </div>
 
-        <!-- Email -->
-        <div class="card">
-          <label class="question-title" for="email">Email <span class="required">*</span></label>
-          <input type="email" id="email" name="Email" placeholder="Email hợp lệ" required>
-          <p class="field-note">Biểu mẫu này đang thu thập email.</p>
-        </div>
-
-        <!-- Section: THÔNG TIN CÁ NHÂN - NGUYỆN VỌNG - CAM KẾT -->
-        <div class="section-card">
-          <h2>THÔNG TIN CÁ NHÂN - NGUYỆN VỌNG - CAM KẾT</h2>
-          <p class="section-sub">Mô tả (không bắt buộc)</p>
-        </div>
-
-        <!-- Họ và Tên -->
-        <div class="card">
-          <label class="question-title" for="ho_va_ten">Họ và Tên <span class="required">*</span></label>
-          <input type="text" id="ho_va_ten" name="Họ và Tên" placeholder="Văn bản câu trả lời ngắn" required>
-        </div>
-
-        <!-- Lớp -->
-        <div class="card">
-          <label class="question-title" for="lop">Lớp <span class="required">*</span></label>
-          <input type="text" id="lop" name="Lớp" placeholder="Văn bản câu trả lời ngắn" required>
-        </div>
-
-        <!-- Số điện thoại (mới thêm) -->
-        <div class="card">
-          <label class="question-title" for="so_dien_thoai">Số điện thoại <span class="required">*</span></label>
-          <input type="tel" id="so_dien_thoai" name="Số điện thoại" placeholder="Ví dụ: 0912345678" pattern="[0-9\s\-\+]{9,15}" required>
-        </div>
-
-        <!-- Link Facebook -->
-        <div class="card">
-          <label class="question-title" for="link_facebook">Link Facebook <span class="required">*</span></label>
-          <input type="url" id="link_facebook" name="Link Facebook" placeholder="Văn bản câu trả lời ngắn" required>
-        </div>
-
-        <!-- Vị trí ứng tuyển (NV1) -->
-        <div class="card">
-          <span class="question-title">Vị trí ứng tuyển (NV1) <span class="required">*</span></span>
-          <div class="option-list">
-            <label class="option-item">
-              <input type="radio" name="nv1" value="Photo (Nhiếp ảnh)" required>
-              <span>Photo (Nhiếp ảnh)</span>
-            </label>
-            <label class="option-item">
-              <input type="radio" name="nv1" value="Model (Mẫu ảnh)">
-              <span>Model (Mẫu ảnh)</span>
-            </label>
-            <label class="option-item">
-              <input type="radio" name="nv1" value="Writer (Nội dung)">
-              <span>Writer (Nội dung)</span>
-            </label>
-            <label class="option-item">
-              <input type="radio" name="nv1" value="Designer (Thiết kế ấn phẩm)">
-              <span>Designer (Thiết kế ấn phẩm)</span>
-            </label>
+          <div class="field">
+            <label class="q-label" for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" placeholder="Email hợp lệ (ví dụ: tenban@gmail.com)" required />
           </div>
-        </div>
 
-        <!-- Câu hỏi quan điểm Gen 0 -->
-        <div class="card">
-          <label class="question-title" for="quan_diem">
-            Theo bạn, điều quan trọng nhất để một trang confession thế hệ đầu tiên đứng vững và tạo được niềm tin với học sinh trong trường là gì? Vì sao bạn muốn tham gia ngay từ giai đoạn đầu này? <span class="required">*</span>
-          </label>
-          <textarea id="quan_diem" name="Điều quan trọng nhất & lý do tham gia Gen 0" placeholder="Văn bản trả lời dài" required></textarea>
-        </div>
-
-        <!-- Thời gian mỗi tuần -->
-        <div class="card">
-          <span class="question-title">
-            Trung bình mỗi tuần bạn có thể dành khoảng bao nhiêu thời gian để cùng team xây dựng và duy trì hoạt động của page? <span class="required">*</span>
-          </span>
-          <div class="option-list">
-            <label class="option-item">
-              <input type="radio" name="thoi_gian" value="Dưới 3 tiếng / tuần" required onchange="toggleOtherTime()">
-              <span>Dưới 3 tiếng / tuần</span>
-            </label>
-            <label class="option-item">
-              <input type="radio" name="thoi_gian" value="Từ 3 - 5 tiếng / tuần" onchange="toggleOtherTime()">
-              <span>Từ 3 - 5 tiếng / tuần</span>
-            </label>
-            <label class="option-item">
-              <input type="radio" name="thoi_gian" value="Từ 5 - 8 tiếng / tuần" onchange="toggleOtherTime()">
-              <span>Từ 5 - 8 tiếng / tuần</span>
-            </label>
-            <label class="option-item">
-              <input type="radio" name="thoi_gian" value="Trên 8 tiếng / tuần, khá linh hoạt" onchange="toggleOtherTime()">
-              <span>Trên 8 tiếng / tuần, khá linh hoạt</span>
-            </label>
-            <label class="option-item">
-              <input type="radio" name="thoi_gian" value="Mục khác" id="otherTimeRadio" onchange="toggleOtherTime()">
-              <span>Mục khác:</span>
-            </label>
+          <div class="field">
+            <label class="q-label" for="phone">Bạn vui lòng điền số điện thoại vào nhí ^^ <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="Số điện thoại liên hệ..." required />
           </div>
-          <input type="text" id="otherTimeText" class="other-input hidden" placeholder="Nhập thời gian khác của bạn...">
-        </div>
+        </section>
 
-        <!-- Cam kết bảo mật -->
-        <div class="card">
-          <span class="question-title">
-            Nếu trúng tuyển, bạn có cam kết tuân thủ tuyệt đối nguyên tắc bảo mật thông tin người gửi confession và cùng tập thể xây dựng, thực hiện nghiêm túc quy chế hoạt động chung của ban quản trị không? <span class="required">*</span>
-          </span>
-          <div class="option-list">
-            <label class="option-item">
-              <input type="checkbox" name="cam_ket" value="Mình cam kết tuân thủ tuyệt đối nguyên tắc bảo mật và đồng hành xây dựng quy chế chung của page." required>
-              <span>Mình cam kết tuân thủ tuyệt đối nguyên tắc bảo mật và đồng hành xây dựng quy chế chung của page.</span>
-            </label>
+        <!-- PHẦN 2: THÔNG TIN CÁ NHÂN - NGUYỆN VỌNG -->
+        <section class="card">
+          <h2 class="section-title">THÔNG TIN CÁ NHÂN - NGUYỆN VỌNG</h2>
+          <p class="section-sub">Thông tin cơ bản và vị trí bạn mong muốn đồng hành cùng Gen 0.</p>
+
+          <div class="field">
+            <label class="q-label" for="fullName">Họ và Tên <span class="req">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Nhập họ và tên đầy đủ..." required />
           </div>
-        </div>
 
-        <div class="form-actions">
-          <button type="button" class="btn-clear" onclick="clearForm()">Xóa câu trả lời</button>
-          <button type="button" class="btn-primary" onclick="goToNv1Role()">Tiếp theo</button>
-        </div>
-      </div>
-
-      <!-- PHẦN NV1: CHUYÊN MÔN & TÌNH HUỐNG THEO VỊ TRÍ NV1 -->
-      <div id="stepNv1Role" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
-        <div class="section-card">
-          <h2>CÂU HỎI CHUYÊN MÔN & TÌNH HUỐNG THEO VỊ TRÍ (NV1)</h2>
-          <p class="section-sub" id="nv1RoleSubtitle"></p>
-        </div>
-
-        <div id="nv1QuestionsMount" style="display: flex; flex-direction: column; gap: 14px;"></div>
-
-        <div class="form-actions">
-          <button type="button" class="btn-secondary" onclick="backToGeneral()">Quay lại</button>
-          <button type="button" class="btn-primary" onclick="goToNv2Choice()">Tiếp theo sang NV2</button>
-        </div>
-      </div>
-
-      <!-- PHẦN CHỌN VỊ TRÍ NV2 (SAU KHI ĐIỀN XONG CÂU HỎI CHUYÊN MÔN NV1) -->
-      <div id="stepNv2Choice" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
-        <div class="section-card">
-          <h2>NGUYỆN VỌNG PHỤ (NV2)</h2>
-          <p class="section-sub">Bạn có thể đăng ký thêm 01 nguyện vọng phụ (không bắt buộc)</p>
-        </div>
-
-        <div class="card">
-          <span class="question-title">Vị trí ứng tuyển (NV2) <span class="required">*</span></span>
-          <p class="field-note" style="margin-top: -6px; margin-bottom: 12px;">Vị trí đã chọn ở NV1 sẽ tự động khóa để tránh trùng.</p>
-          <div class="option-list" id="nv2OptionList">
-            <label class="option-item">
-              <input type="radio" name="nv2" value="Không đăng ký NV2" checked>
-              <span>Không đăng ký NV2</span>
-            </label>
-            <label class="option-item" data-role="Photo (Nhiếp ảnh)">
-              <input type="radio" name="nv2" value="Photo (Nhiếp ảnh)">
-              <span>Photo (Nhiếp ảnh)</span>
-            </label>
-            <label class="option-item" data-role="Model (Mẫu ảnh)">
-              <input type="radio" name="nv2" value="Model (Mẫu ảnh)">
-              <span>Model (Mẫu ảnh)</span>
-            </label>
-            <label class="option-item" data-role="Writer (Nội dung)">
-              <input type="radio" name="nv2" value="Writer (Nội dung)">
-              <span>Writer (Nội dung)</span>
-            </label>
-            <label class="option-item" data-role="Designer (Thiết kế ấn phẩm)">
-              <input type="radio" name="nv2" value="Designer (Thiết kế ấn phẩm)">
-              <span>Designer (Thiết kế ấn phẩm)</span>
-            </label>
+          <div class="field">
+            <label class="q-label" for="className">Lớp <span class="req">*</span></label>
+            <input type="text" id="className" name="className" placeholder="Ví dụ: 11A1, 10C4..." required />
           </div>
-        </div>
 
-        <div class="form-actions">
-          <button type="button" class="btn-secondary" onclick="backToNv1Role()">Quay lại</button>
-          <div class="btn-group-right">
-            <button type="button" class="btn-primary" id="nv2NextBtn" onclick="handleNv2Next()">Gửi đơn</button>
+          <div class="field">
+            <label class="q-label" for="facebookLink">Link Facebook <span class="req">*</span></label>
+            <input type="url" id="facebookLink" name="facebookLink" placeholder="https://www.facebook.com/..." required />
           </div>
-        </div>
-      </div>
 
-      <!-- PHẦN NV2: CHUYÊN MÔN & TÌNH HUỐNG THEO VỊ TRÍ NV2 -->
-      <div id="stepNv2Role" class="hidden" style="display: flex; flex-direction: column; gap: 14px;">
-        <div class="section-card">
-          <h2>CÂU HỎI CHUYÊN MÔN & TÌNH HUỐNG THEO VỊ TRÍ (NV2)</h2>
-          <p class="section-sub" id="nv2RoleSubtitle"></p>
-        </div>
-
-        <div id="nv2QuestionsMount" style="display: flex; flex-direction: column; gap: 14px;"></div>
-
-        <div class="form-actions">
-          <button type="button" class="btn-secondary" onclick="backToNv2Choice()">Quay lại</button>
-          <button type="submit" class="btn-primary submit-btn">Gửi</button>
-        </div>
-      </div>
-
-    </form>
-
-    <!-- KHU VỰC TEMPLATE CÂU HỎI CHUYÊN MÔN DÙNG CHUNG CHO CẢ NV1 VÀ NV2 -->
-    <template id="tpl-Photo">
-      <div class="card">
-        <label class="question-title" data-q="photo_q1">
-          Hiện tại bạn đang sử dụng thiết bị gì để chụp ảnh? Bạn có kinh nghiệm hậu kỳ/chỉnh màu cơ bản qua các ứng dụng như Lightroom, Photoshop,... không? <span class="required">*</span>
-        </label>
-        <textarea data-field="Thiết bị & hậu kỳ" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title" data-q="photo_q2">
-          Nếu được giao chụp bộ ảnh đầu tiên với chủ đề "Không khí sắc Xuân ở THPT Vũng Tàu", bạn sẽ chọn những góc máy hay khoảnh khắc nào để tạo dấu ấn cho page? <span class="required">*</span>
-        </label>
-        <textarea data-field="Bộ ảnh Không khí sắc Xuân ở THPT Vũng Tàu" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title" data-q="photo_q3">
-          [Tình Huống] Trong lúc đi chụp sự kiện hoặc chụp góc sân trường cho page, bạn vô tình bắt được một khoảnh khắc rất đẹp nhưng biểu cảm của nhân vật chính trong ảnh bị "dìm" hoặc chưa xin phép trước. Khi page đăng ảnh lên và bạn học sinh đó nhắn tin yêu cầu gỡ ảnh vì thấy ngại, bạn sẽ xử lý như thế nào? <span class="required">*</span>
-        </label>
-        <textarea data-field="Tình huống gỡ ảnh" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title">
-          Hãy cho mình xem 3-5 bức ảnh tâm đắc nhất bạn từng chụp <span class="required">*</span>
-        </label>
-        <div class="upload-box">
-          <input type="file" data-field="Ảnh tâm đắc" multiple accept="image/*">
-          <p class="upload-meta">Chọn 3–5 ảnh tâm đắc nhất của bạn.</p>
-        </div>
-      </div>
-    </template>
-
-    <template id="tpl-Model">
-      <div class="card">
-        <label class="question-title">
-          Bạn tự tin nhất với phong cách chụp ảnh nào (năng động, nhẹ nhàng, thanh xuân vườn trường hay nghiêm túc trong các bộ ảnh sự kiện)? Bạn có sẵn sàng thử sức với nhiều concept khác nhau theo định hướng của team không? <span class="required">*</span>
-        </label>
-        <textarea data-field="Phong cách & thử sức concept" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title">
-          Khi tham gia chụp các bộ ảnh truyền thông mang hình ảnh đại diện cho học sinh trường ở giai đoạn mở màn, bạn sẽ lưu ý những gì về đồng phục, đầu tóc, phụ kiện và thái độ để vừa đẹp tự nhiên vừa đúng chuẩn mực học đường? <span class="required">*</span>
-        </label>
-        <textarea data-field="Lưu ý đồng phục, đầu tóc, phụ kiện & thái độ" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title">
-          [Tình Huống] Sát giờ chụp, bạn đột xuất có việc bận hoặc thời tiết thay đổi khiến ekip phải dời lịch sang buổi khác, trùng lịch bận của bạn. Bạn sẽ phối hợp với team Photo và Content ra sao để không làm lỡ tiến độ bài đăng của page? <span class="required">*</span>
-        </label>
-        <textarea data-field="Tình huống dời lịch chụp" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title">
-          Hãy gửi 2-3 ảnh chân dung của bạn - <strong>tụi mình sẽ bảo mật quyền riêng tư của bạn</strong> <span class="required">*</span>
-        </label>
-        <div class="upload-box">
-          <input type="file" data-field="Ảnh chân dung" multiple accept="image/*">
-          <p class="upload-meta">Chọn 2–3 ảnh chân dung của bạn.</p>
-        </div>
-      </div>
-    </template>
-
-    <template id="tpl-Writer">
-      <div class="card">
-        <label class="question-title">
-          Hãy viết một bài chia sẻ/biểu cảm ngắn (khoảng 100–150 chữ) theo chủ đề <em>"Một góc quen thuộc ở trường sau giờ tan tầm"</em> hoặc <em>"Những ngày cuối năm ở THPT Vũng Tàu"</em>. Bài viết cần giàu cảm xúc, tự nhiên và mang đúng tinh thần học sinh trường mình. <span class="required">*</span>
-        </label>
-        <textarea data-field="Bài chia sẻ/biểu cảm (100-150 chữ)" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title">
-          Hãy viết 02 caption ngắn (khoảng 2–3 câu) cho hai dạng phổ biến trên page:<br><br>
-          <em>Cap A:</em> Đăng kèm ảnh chụp góc sân trường, nắng chiều hoặc sinh hoạt ngoại khóa của học sinh.<br><br>
-          <em>Cap B:</em> Đăng kèm một bài confession nhẹ nhàng, gần gũi về tình bạn hoặc chuyện học hành. <span class="required">*</span>
-        </label>
-        <textarea data-field="02 caption (Cap A & Cap B)" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-    </template>
-
-    <template id="tpl-Designer">
-      <div class="card">
-        <label class="question-title">
-          Bạn thường sử dụng phần mềm / công cụ nào để thiết kế (Canva, Photoshop, Capcut, Figma...)? Bạn mạnh nhất ở mảng nào (poster sự kiện, khung ảnh thông báo, thiệp chúc mừng hay chỉnh sửa ấn phẩm truyền thông)? <span class="required">*</span>
-        </label>
-        <textarea data-field="Công cụ & thế mạnh" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title">
-          Theo bạn, để xây dựng bộ nhận diện ban đầu cho một trang confession trường học, ấn phẩm cần chú trọng những yếu tố nào về màu sắc, phông chữ và bố cục để vừa dễ nhận diện, bắt mắt vừa giữ được nét chỉn chu, thanh lịch? <span class="required">*</span>
-        </label>
-        <textarea data-field="Bộ nhận diện (màu sắc, phông chữ, bố cục)" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title">
-          [Tình Huống] Bạn đã hoàn thành xong một poster thông báo sự kiện rất tâm huyết, nhưng sát giờ đăng bài, team Writer báo gấp cần thay đổi khá nhiều nội dung chữ khiến bố cục cũ bị vỡ. Bạn sẽ xử lý tình huống này như thế nào để kịp tiến độ đăng bài mà ấn phẩm vẫn đảm bảo thẩm mỹ? <span class="required">*</span>
-        </label>
-        <textarea data-field="Tình huống vỡ bố cục sát giờ đăng" placeholder="Văn bản trả lời dài" required></textarea>
-      </div>
-      <div class="card">
-        <label class="question-title">
-          Cho mình xem 2 sản phẩm thiết kế mà bạn từng làm.<br>
-          Bạn làm 1 bài poster về chủ đề <em>"Hội trại truyền thông VT3"</em>, nội dung theo mẫu sau:
-        </label>
-
-        <div class="sample-box">
-          <p><strong>Hội trại truyền thông VT3 – Dấu ấn thanh xuân rực rỡ dưới mái trường THPT Vũng Tàu</strong></p>
-          <p>Hàng năm, cứ mỗi độ tháng Ba về, không khí tại Trường THPT Vũng Tàu (VT3) lại trở nên sôi động và náo nhiệt hơn bao giờ hết với <strong>Hội trại truyền thông 26/3</strong>. Đây không chỉ là sự kiện chào mừng ngày thành lập Đoàn TNCS Hồ Chí Minh mà còn là ngày hội lớn nhất năm, nơi tuổi trẻ VT3 thỏa sức cháy hết mình với đam mê và sức sáng tạo.</p>
-          <p>Đến với hội trại, sân trường khoác lên mình diện mạo hoàn toàn mới với những <strong>cổng trại công phu</strong>, mang đậm dấu ấn riêng của từng chi đoàn. Xuyên suốt chương trình là chuỗi hoạt động hấp dẫn từ <strong>gian hàng ẩm thực đa dạng</strong>, các trò chơi vận động – dân gian kịch tính, cho đến những màn <strong>trình diễn văn nghệ, thời trang sáng tạo</strong> bùng nổ cảm xúc.</p>
-          <p>Hơn cả một sân chơi giải trí, Hội trại truyền thông VT3 là sợi dây gắn kết tinh thần đồng đội, lưu giữ những khoảnh khắc thanh xuân tươi đẹp và tự hào nhất của mỗi thế hệ học sinh THPT Vũng Tàu.</p>
-          <p><strong><u>Lưu ý:</u></strong></p>
-          <ul>
-            <li>Nếu poster bạn làm cần ảnh thì có thể lên page trường để tìm hoặc để trống và ghi "chèn ảnh" cũng được.</li>
-            <li>Nội dung dài quá thì có thể tóm tắt lại</li>
-          </ul>
-        </div>
-
-        <div class="upload-box">
-          <input type="file" data-field="Sản phẩm & Poster Hội trại VT3" multiple>
-          <div class="upload-meta">
-            Số lượng tệp tối đa: <strong>5</strong> &bull; Kích thước tệp tối đa: <strong>10 MB</strong>
+          <div class="field">
+            <label class="q-label">Vị trí ứng tuyển <span class="req">*</span></label>
+            <div class="radio-grid" id="roleGroup">
+              <label class="radio-option">
+                <input type="radio" name="role" value="Photo" required />
+                <span>Photo</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="role" value="Model" />
+                <span>Model</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="role" value="Writer _ Content" />
+                <span>Writer _ Content</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="role" value="Designer" />
+                <span>Designer</span>
+              </label>
+            </div>
           </div>
-        </div>
-      </div>
-    </template>
+        </section>
 
-    <!-- LỜI CẢM ƠN -->
-    <div class="card card-top" id="thankYouCard">
-      <span class="badge-ok">Đã ghi nhận câu trả lời</span>
-      <h2 class="form-title">[THPT VŨNG TÀU CONFESSION] ĐƠN ĐĂNG KÝ TUYỂN THÀNH VIÊN THẾ HỆ ĐẦU (GEN 0)</h2>
-      <div class="intro-text">
-        <p>Cảm ơn bạn đã dành thời gian điền đơn và bày tỏ mong muốn đồng hành cùng THPT Vũng Tàu Confession ngay từ thế hệ đầu tiên (Gen 0)! 💙</p>
-        <p>Tụi mình đã ghi nhận đầy đủ thông tin của bạn. Ban Quản trị sẽ rà soát và liên hệ trực tiếp qua Facebook cá nhân hoặc Gmail để thông báo kết quả — nhớ kiểm tra mục Tin nhắn chờ nhé!</p>
-      </div>
-      <div style="margin-top: 16px;">
-        <button type="button" class="btn-mini" onclick="location.reload()">Gửi phản hồi khác</button>
-      </div>
+        <!-- PHẦN 3–6: CÂU HỎI CHUYÊN MÔN & TÌNH HUỐNG THEO VỊ TRÍ -->
+        <section id="roleQuestionsCard" class="card">
+          <h2 class="section-title">CÂU HỎI CHUYÊN MÔN &amp; TÌNH HUỐNG THEO VỊ TRÍ</h2>
+          <p id="roleSubtext" class="section-sub">Chọn vị trí ở mục "Vị trí ứng tuyển" phía trên để điền bộ câu hỏi tương ứng.</p>
+
+          <div id="selectRoleNotice" class="notice-box">
+            Bạn vui lòng chọn 01 vị trí (Photo, Model, Writer _ Content hoặc Designer) ở phần trên để làm bài câu hỏi chuyên môn nhé.
+          </div>
+
+          <!-- VỊ TRÍ PHOTO -->
+          <div id="panel-Photo" class="role-panel">
+            <div class="field">
+              <label class="q-label" for="photo_q1">
+                Hiện tại bạn đang sử dụng thiết bị gì để tác nghiệp (máy ảnh hay điện thoại, tên dòng máy)? Bạn có thường dùng các ứng dụng như Lightroom, Photoshop, Snapseed, VSCO... để chỉnh màu và hậu kỳ ảnh không? Hãy chia sẻ nhẹ về phong cách chỉnh ảnh quen thuộc của bạn nhé! <span class="req">*</span>
+              </label>
+              <textarea id="photo_q1" name="photo_q1" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="photo_q2">
+                Nếu được giao chụp bộ ảnh đầu tiên cho page với chủ đề “Những mảnh ghép thanh xuân tại VT3”, bạn sẽ những khoảnh khắc nào để gây ấn tượng với học sinh trường mình? <span class="req">*</span>
+              </label>
+              <textarea id="photo_q2" name="photo_q2" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="photo_q3">
+                [Tình huống] Trong lúc tác nghiệp ở sân trường, bạn bắt được một khoảnh khắc rất tự nhiên và giàu cảm xúc nhưng biểu cảm của nhân vật chính hơi bị "dìm" (và lúc chụp bạn chưa kịp xin phép). Sau khi page đăng tải, bạn học sinh đó nhắn tin nhờ gỡ ảnh vì ngại. Là người trực tiếp chụp bức ảnh đó, bạn sẽ phản hồi và phối hợp cùng team xử lý tình huống này như thế nào? <span class="req">*</span>
+              </label>
+              <textarea id="photo_q3" name="photo_q3" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="photo_drive">
+                Hãy gắn link Google Drive chứa 3-5 bức ảnh tâm đắc nhất bạn từng chụp!!!! <span class="req">*</span>
+              </label>
+              <p class="hint-text">Nhớ bật quyền "Bất kỳ ai có đường liên kết đều xem được".</p>
+              <input type="url" id="photo_drive" name="photo_drive" placeholder="https://drive.google.com/..." />
+            </div>
+          </div>
+
+          <!-- VỊ TRÍ MODEL -->
+          <div id="panel-Model" class="role-panel">
+            <div class="field">
+              <label class="q-label" for="model_q1">
+                Bạn tự tin nhất với phong cách chụp ảnh nào (năng động, nhẹ nhàng, thanh xuân vườn trường hay nghiêm túc trong các bộ ảnh sự kiện)? Bạn có sẵn sàng thử sức với nhiều concept khác nhau theo định hướng của team không? <span class="req">*</span>
+              </label>
+              <textarea id="model_q1" name="model_q1" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="model_q2">
+                Vì hình ảnh của Model sẽ đại diện cho bộ mặt của page và học sinh trường mình, bạn sẽ chuẩn bị và lưu ý những gì về trang phục, tác phong cũng như biểu cảm để bộ ảnh vừa tự nhiên, thu hút mà vẫn giữ được nét đẹp chuẩn mực học đường? <span class="req">*</span>
+              </label>
+              <textarea id="model_q2" name="model_q2" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="model_q3">
+                [Tình huống] Sát giờ chụp, bạn đột xuất có việc bận hoặc ekip phải dời lịch sang hôm khác nhưng lại trùng lịch học của bạn. Bạn sẽ báo lại và phối hợp cùng team Photo – Content như thế nào để không làm lỡ tiến độ đăng bài của page? <span class="req">*</span>
+              </label>
+              <textarea id="model_q3" name="model_q3" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="model_drive">
+                Hãy gắn link Google Drive chứa 2–3 ảnh chân dung rõ mặt của bạn (nhớ bật quyền "Bất kỳ ai có đường liên kết đều xem được"— tụi mình cam kết bảo mật quyền riêng tư của bạn). <span class="req">*</span>
+              </label>
+              <input type="url" id="model_drive" name="model_drive" placeholder="https://drive.google.com/..." />
+            </div>
+          </div>
+
+          <!-- VỊ TRÍ WRITER _ CONTENT -->
+          <div id="panel-Writer _ Content" class="role-panel">
+            <div class="field">
+              <label class="q-label" for="writer_q1">
+                Hãy viết một đoạn chia sẻ/tâm sự ngắn (khoảng 100–150 chữ) theo một trong hai chủ đề: "Một góc quen thuộc ở trường sau giờ tan tầm" hoặc "Những ngày cuối năm ở THPT Vũng Tàu". Tụi mình ưu tiên giọng văn tự nhiên, chân thật và mang đậm chất học sinh VT3 hơn là văn mẫu cầu kỳ nhé! <span class="req">*</span>
+              </label>
+              <textarea id="writer_q1" name="writer_q1" style="min-height: 155px;" placeholder="Viết đoạn chia sẻ khoảng 100–150 chữ..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="writer_q2">
+                Hãy viết 02 caption ngắn (khoảng 2–3 câu) cho hai dạng bài đăng quen thuộc của page (có thể lồng ghép câu hỏi mở để thu hút bình luận, tùy bạn nhé):<br />
+                <strong>Cap A:</strong> Đăng kèm ảnh chụp góc sân trường, nắng chiều hoặc hoạt động ngoại khóa của học sinh.<br />
+                <strong>Cap B:</strong> Đăng kèm một bài confession nhẹ nhàng, gần gũi về tình bạn hoặc chuyện học hành. <span class="req">*</span>
+              </label>
+              <textarea id="writer_q2" name="writer_q2" style="min-height: 155px;" placeholder="Ghi rõ Cap A và Cap B..."></textarea>
+            </div>
+          </div>
+
+          <!-- VỊ TRÍ DESIGNER -->
+          <div id="panel-Designer" class="role-panel">
+            <div class="field">
+              <label class="q-label" for="designer_q1">
+                Bạn thường sử dụng phần mềm/công cụ nào để thiết kế (Canva, Photoshop, CapCut, Figma...)? Bạn mạnh nhất ở mảng nào (poster sự kiện, thành viên, khung ảnh thông báo, thiệp chúc mừng hay chỉnh sửa ấn phẩm truyền thông)? <span class="req">*</span>
+              </label>
+              <textarea id="designer_q1" name="designer_q1" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="designer_q2">
+                Theo bạn, để xây dựng diện mạo ban đầu cho một trang confession trường học, các ấn phẩm (poster, khung ảnh...) cần chú trọng những gì về màu sắc, phông chữ và bố cục để vừa mang đậm dấu ấn riêng của VT3, vừa bắt mắt và chỉn chu? <span class="req">*</span>
+              </label>
+              <textarea id="designer_q2" name="designer_q2" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label" for="designer_q3">
+                Bạn đã hoàn thành xong một poster thông báo sự kiện rất tâm huyết, nhưng sát giờ đăng bài, team Writer báo gấp cần thay đổi khá nhiều nội dung chữ khiến bố cục cũ bị vỡ. Bạn sẽ xử lý tình huống này như thế nào để kịp tiến độ đăng bài mà ấn phẩm vẫn đảm bảo thẩm mỹ? <span class="req">*</span>
+              </label>
+              <textarea id="designer_q3" name="designer_q3" placeholder="Câu trả lời của bạn..."></textarea>
+            </div>
+
+            <div class="field">
+              <label class="q-label">
+                Hãy chia sẻ 02 sản phẩm thiết kế bạn từng làm, kèm theo 01 bài test poster chủ đề "Hội trại truyền thống VT3" dựa trên nội dung gợi ý dưới đây: <span class="req">*</span>
+              </label>
+              <div class="brief-box">
+                <p><strong>Hội trại truyền thống VT3 – Dấu ấn thanh xuân rực rỡ dưới mái trường THPT Vũng Tàu</strong></p>
+                <p>Hàng năm, cứ mỗi độ tháng Ba về, không khí tại Trường THPT Vũng Tàu (VT3) lại trở nên sôi động và náo nhiệt hơn bao giờ hết với <strong>Hội trại truyền thống 26/3</strong>. Đây không chỉ là sự kiện chào mừng ngày thành lập Đoàn TNCS Hồ Chí Minh mà còn là ngày hội lớn nhất năm, nơi tuổi trẻ VT3 thỏa sức cháy hết mình với đam mê và sức sáng tạo.</p>
+                <p>Đến với hội trại, sân trường khoác lên mình diện mạo hoàn toàn mới với những <strong>cổng trại công phu</strong>, mang đậm dấu ấn riêng của từng chi đoàn. Xuyên suốt chương trình là chuỗi hoạt động hấp dẫn từ <strong>gian hàng ẩm thực đa dạng</strong>, các <strong>trò chơi vận động – dân gian kịch tính</strong>, cho đến những <strong>màn trình diễn văn nghệ, thời trang sáng tạo</strong> bùng nổ cảm xúc.</p>
+                <p>Hơn cả một sân chơi giải trí, Hội trại truyền thống VT3 là sợi dây gắn kết tinh thần đồng đội, lưu giữ những khoảnh khắc thanh xuân tươi đẹp và tự hào nhất của mỗi thế hệ học sinh THPT Vũng Tàu.</p>
+                <p><strong>Lưu ý:</strong> Nếu poster cần ảnh, bạn có thể lên page trường để tìm hoặc để trống và ghi "chèn ảnh" cũng được. Nội dung dài quá thì có thể tóm tắt lại cho phù hợp bố cục.</p>
+                <p><strong>Cách nộp:</strong> Gom tất cả vào một thư mục Google Drive, bật quyền <em>"Bất kỳ ai có đường liên kết đều xem được"</em> và dán link vào ô bên dưới nhé!</p>
+              </div>
+              <input type="url" id="designer_drive" name="designer_drive" placeholder="https://drive.google.com/..." />
+            </div>
+          </div>
+        </section>
+
+        <!-- GÓP Ý / CÂU HỎI CUỐI ĐƠN (KHÔNG BẮT BUỘC) -->
+        <section class="card">
+          <div class="field">
+            <label class="q-label" for="feedback">
+              Bạn có hỏi gì muốn đặt hay góp ý cho CFS THPT Vũng Tàu hăm??? <span class="opt-tag">(không bắt buộc)</span>
+            </label>
+            <textarea id="feedback" name="feedback" placeholder="Chia sẻ câu hỏi hoặc góp ý của bạn tại đây (có thể bỏ trống)..."></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit">Gửi đơn ứng tuyển Gen 0</button>
+          <div id="errorBox" class="error-box"></div>
+        </section>
+      </form>
     </div>
+
+    <!-- MÀN HÌNH XÁC NHẬN SAU KHI GỬI -->
+    <section id="successCard" class="card success-card">
+      <div class="success-icon">💙</div>
+      <p id="successText" class="success-message">Cảm ơn bạn đã dành thời gian điền đơn ứng tuyển Gen 0 của THPT Vũng Tàu Confession! 💙
+Tụi mình đã ghi nhận chiếc đơn cực kỳ tâm huyết này rồi. Hãy nhớ kiểm tra tin nhắn chờ trên Facebook và theo dõi fanpage thường xuyên để không bỏ lỡ thông báo kết quả Vòng 1 và lịch hẹn phỏng vấn Vòng 2 nhé. Hẹn sớm gặp lại bạn trong đại gia đình VT3 Confession! ✨</p>
+      <button type="button" id="submitAnotherBtn" class="btn-ghost">Gửi thêm đơn khác</button>
+    </section>
   </div>
 
   <script>
-    // Dán URL Web App Google Apps Script vào đây nếu muốn lưu dữ liệu về Google Sheets
-    const APPS_SCRIPT_URL = "";
+    const SCRIPT_URL = "DÁN_LINK_WEB_APP_CỦA_BẠN_VÀO_ĐÂY";
 
-    const roleMap = {
-      "Photo (Nhiếp ảnh)": { key: "Photo", label: "Dành cho vị trí PHOTO (Nhiếp ảnh)" },
-      "Model (Mẫu ảnh)": { key: "Model", label: "Dành cho vị trí MODEL (Mẫu ảnh)" },
-      "Writer (Nội dung)": { key: "Writer", label: "Dành cho vị trí WRITER (Nội dung)" },
-      "Designer (Thiết kế ấn phẩm)": { key: "Designer", label: "Dành cho vị trí DESIGNER (Thiết kế ấn phẩm)" }
+    const ROLE_META = {
+      "Photo": {
+        subtext: "Dành cho vị trí PHOTO (Nhiếp ảnh)",
+        fields: ["photo_q1", "photo_q2", "photo_q3", "photo_drive"]
+      },
+      "Model": {
+        subtext: "Dành cho vị trí MODEL (Mẫu ảnh)",
+        fields: ["model_q1", "model_q2", "model_q3", "model_drive"]
+      },
+      "Writer _ Content": {
+        subtext: "Dành cho vị trí WRITER (Nội dung)",
+        fields: ["writer_q1", "writer_q2"]
+      },
+      "Designer": {
+        subtext: "Dành cho vị trí DESIGNER (Thiết kế ấn phẩm)",
+        fields: ["designer_q1", "designer_q2", "designer_q3", "designer_drive"]
+      }
     };
 
-    const allSteps = ["stepGeneral", "stepNv1Role", "stepNv2Choice", "stepNv2Role"];
+    (function syncMediaClasses() {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const bannerVal = rootStyle.getPropertyValue("--banner-image").trim();
+      const bannerEl = document.getElementById("heroBanner");
+      if (bannerVal && bannerVal !== "none") {
+        document.body.classList.add("has-banner");
+        bannerEl.setAttribute("data-empty", "false");
+      } else {
+        bannerEl.setAttribute("data-empty", "true");
+      }
+    })();
 
-    function showStep(stepId) {
-      allSteps.forEach(id => {
-        document.getElementById(id).classList.toggle("hidden", id !== stepId);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    const form = document.getElementById("gen0Form");
+    const formContainer = document.getElementById("formContainer");
+    const successCard = document.getElementById("successCard");
+    const roleSubtext = document.getElementById("roleSubtext");
+    const selectRoleNotice = document.getElementById("selectRoleNotice");
+    const roleRadios = document.querySelectorAll('input[name="role"]');
+    const panels = document.querySelectorAll(".role-panel");
+    const errorBox = document.getElementById("errorBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitAnotherBtn = document.getElementById("submitAnotherBtn");
+
+    function getSelectedRole() {
+      const checked = document.querySelector('input[name="role"]:checked');
+      return checked ? checked.value : "";
     }
 
-    function renderRoleQuestions(mountId, roleValue, prefix) {
-      const mount = document.getElementById(mountId);
-      const info = roleMap[roleValue];
-      if (!info) return;
+    function updateRoleSection() {
+      const role = getSelectedRole();
+      panels.forEach((p) => p.classList.remove("active"));
 
-      const tpl = document.getElementById("tpl-" + info.key);
-      mount.innerHTML = "";
-      const clone = tpl.content.cloneNode(true);
+      if (!role || !ROLE_META[role]) {
+        roleSubtext.textContent = 'Chọn vị trí ở mục "Vị trí ứng tuyển" phía trên để điền bộ câu hỏi tương ứng.';
+        selectRoleNotice.style.display = "block";
+        return;
+      }
 
-      clone.querySelectorAll("textarea, input[type='file']").forEach((el, idx) => {
-        const fieldName = el.getAttribute("data-field") || ("Câu " + (idx + 1));
-        const newId = `${prefix}_${info.key}_${idx}`;
-        el.id = newId;
-        el.name = `[${prefix}] ${info.key} - ${fieldName}`;
-        const label = el.closest(".card")?.querySelector("label.question-title");
-        if (label) label.setAttribute("for", newId);
-      });
-
-      mount.appendChild(clone);
+      selectRoleNotice.style.display = "none";
+      roleSubtext.textContent = ROLE_META[role].subtext;
+      const activePanel = document.getElementById(`panel-${role}`);
+      if (activePanel) {
+        activePanel.classList.add("active");
+      }
+      hideError();
     }
 
-    document.querySelectorAll('.option-item input[type="radio"], .option-item input[type="checkbox"]').forEach(input => {
-      input.addEventListener('change', function () {
-        if (this.type === 'radio') {
-          const list = this.closest('.option-list');
-          list.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
-          if (this.checked) {
-            this.closest('.option-item').classList.add('selected');
-          }
-          if (this.name === "nv2") {
-            updateNv2ButtonText();
-          }
-        } else {
-          this.closest('.option-item').classList.toggle('selected', this.checked);
-        }
-      });
+    roleRadios.forEach((radio) => {
+      radio.addEventListener("change", updateRoleSection);
+      radio.addEventListener("click", updateRoleSection);
     });
 
-    function toggleOtherTime() {
-      const otherRadio = document.getElementById('otherTimeRadio');
-      const otherInput = document.getElementById('otherTimeText');
-      if (otherRadio.checked) {
-        otherInput.classList.remove('hidden');
-        otherInput.required = true;
-        otherInput.focus();
-      } else {
-        otherInput.classList.add('hidden');
-        otherInput.required = false;
-        otherInput.value = "";
-      }
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+      errorBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function goToNv1Role() {
-      const generalStep = document.getElementById('stepGeneral');
-      const inputs = generalStep.querySelectorAll('input[required], textarea[required]');
-      for (const el of inputs) {
-        if (!el.checkValidity()) {
-          el.reportValidity();
-          return;
-        }
-      }
-
-      const nv1Val = document.querySelector('input[name="nv1"]:checked')?.value;
-      if (!nv1Val || !roleMap[nv1Val]) return;
-
-      document.getElementById("nv1RoleSubtitle").textContent = `${roleMap[nv1Val].label} - NV1`;
-      renderRoleQuestions("nv1QuestionsMount", nv1Val, "NV1");
-      showStep("stepNv1Role");
+    function hideError() {
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
     }
 
-    function backToGeneral() {
-      showStep("stepGeneral");
-    }
-
-    function validateContainerRequired(containerId) {
-      const container = document.getElementById(containerId);
-      const reqs = container.querySelectorAll("textarea[required], input[required]");
-      for (const el of reqs) {
-        if (!el.checkValidity()) {
-          el.reportValidity();
-          return false;
-        }
-      }
-      return true;
-    }
-
-    function prepareNv2Options(nv1Val) {
-      const nv2List = document.getElementById("nv2OptionList");
-      nv2List.querySelectorAll(".option-item[data-role]").forEach(item => {
-        const role = item.getAttribute("data-role");
-        const radio = item.querySelector("input[type='radio']");
-        const isSameAsNv1 = (role === nv1Val);
-
-        radio.disabled = isSameAsNv1;
-        item.classList.toggle("disabled-opt", isSameAsNv1);
-
-        if (isSameAsNv1 && radio.checked) {
-          const noneRadio = nv2List.querySelector('input[value="Không đăng ký NV2"]');
-          noneRadio.checked = true;
-          nv2List.querySelectorAll(".option-item").forEach(el => el.classList.remove("selected"));
-          noneRadio.closest(".option-item").classList.add("selected");
-        }
+    function collectAnswersByRole(role) {
+      const meta = ROLE_META[role];
+      const answers = {};
+      if (!meta) return answers;
+      meta.fields.forEach((fieldId) => {
+        const el = document.getElementById(fieldId);
+        answers[fieldId] = el ? el.value.trim() : "";
       });
-      updateNv2ButtonText();
+      return answers;
     }
 
-    function updateNv2ButtonText() {
-      const nv2Val = document.querySelector('input[name="nv2"]:checked')?.value;
-      const btn = document.getElementById("nv2NextBtn");
-      btn.textContent = (nv2Val && nv2Val !== "Không đăng ký NV2") ? "Tiếp theo" : "Gửi đơn";
-    }
+    function validateForm() {
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const fullName = document.getElementById("fullName").value.trim();
+      const className = document.getElementById("className").value.trim();
+      const facebookLink = document.getElementById("facebookLink").value.trim();
+      const role = getSelectedRole();
 
-    function goToNv2Choice() {
-      if (!validateContainerRequired("stepNv1Role")) return;
-      const nv1Val = document.querySelector('input[name="nv1"]:checked')?.value;
-      prepareNv2Options(nv1Val);
-      showStep("stepNv2Choice");
-    }
-
-    function backToNv1Role() {
-      showStep("stepNv1Role");
-    }
-
-    function handleNv2Next() {
-      const nv2Val = document.querySelector('input[name="nv2"]:checked')?.value;
-      if (!nv2Val || nv2Val === "Không đăng ký NV2") {
-        document.getElementById("gen0Form").requestSubmit();
-        return;
+      if (!email || !email.includes("@")) {
+        return "Vui lòng nhập địa chỉ Email hợp lệ.";
+      }
+      if (!phone) {
+        return "Vui lòng điền số điện thoại liên hệ.";
+      }
+      if (!fullName) {
+        return "Vui lòng nhập Họ và Tên.";
+      }
+      if (!className) {
+        return "Vui lòng nhập Lớp.";
+      }
+      if (!facebookLink) {
+        return "Vui lòng nhập Link Facebook.";
+      }
+      if (!role || !ROLE_META[role]) {
+        return "Vui lòng chọn 01 vị trí ứng tuyển (Photo, Model, Writer _ Content hoặc Designer).";
       }
 
-      document.getElementById("nv2RoleSubtitle").textContent = `${roleMap[nv2Val].label} - NV2`;
-      renderRoleQuestions("nv2QuestionsMount", nv2Val, "NV2");
-      showStep("stepNv2Role");
-    }
-
-    function backToNv2Choice() {
-      showStep("stepNv2Choice");
-    }
-
-    function previewImage(input, type) {
-      if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          if (type === 'header') {
-            const img = document.getElementById('headerImg');
-            img.src = e.target.result;
-            img.style.display = 'block';
-            document.getElementById('bannerFallback').style.display = 'none';
-          } else if (type === 'bg') {
-            document.body.style.backgroundImage = `url('${e.target.result}')`;
-          }
-        };
-        reader.readAsDataURL(input.files[0]);
-      }
-    }
-
-    function clearForm() {
-      if (confirm("Xóa hết câu trả lời bạn đã nhập?")) {
-        document.getElementById('gen0Form').reset();
-        document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected', 'disabled-opt'));
-        toggleOtherTime();
-      }
-    }
-
-    document.getElementById('gen0Form').addEventListener('submit', async function (e) {
-      e.preventDefault();
-
-      const currentVisibleStep = allSteps.find(id => !document.getElementById(id).classList.contains("hidden"));
-      if (currentVisibleStep && !validateContainerRequired(currentVisibleStep)) {
-        return;
-      }
-
-      const btns = document.querySelectorAll('.submit-btn, #nv2NextBtn');
-      btns.forEach(b => { b.disabled = true; });
-
-      const formData = new FormData(this);
-      const payload = {};
-
-      for (const [key, val] of formData.entries()) {
-        if (val instanceof File) {
-          if (val.name) {
-            payload[key] = payload[key] ? `${payload[key]}, ${val.name}` : val.name;
-          }
-        } else {
-          payload[key] = val;
+      const meta = ROLE_META[role];
+      for (const fieldId of meta.fields) {
+        const el = document.getElementById(fieldId);
+        if (!el || !el.value.trim()) {
+          return "Vui lòng điền đầy đủ các câu hỏi chuyên môn, tình huống và link bắt buộc cho vị trí bạn đã chọn.";
         }
       }
 
-      if (payload.thoi_gian === "Mục khác") {
-        payload.thoi_gian = document.getElementById('otherTimeText').value || "Mục khác";
+      return "";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const errMsg = validateForm();
+      if (errMsg) {
+        showError(errMsg);
+        return;
       }
-      payload["Thời gian gửi"] = new Date().toLocaleString('vi-VN');
+
+      const role = getSelectedRole();
+      const payload = {
+        submittedAt: new Date().toISOString(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        fullName: document.getElementById("fullName").value.trim(),
+        className: document.getElementById("className").value.trim(),
+        facebookLink: document.getElementById("facebookLink").value.trim(),
+        role,
+        roleAnswers: collectAnswersByRole(role),
+        feedback: document.getElementById("feedback").value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi đơn...";
 
       try {
-        if (APPS_SCRIPT_URL) {
-          await fetch(APPS_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-        } else {
-          await new Promise(r => setTimeout(r, 500));
-          console.log("Dữ liệu đơn đăng ký:", payload);
-        }
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
 
-        document.getElementById('gen0Form').style.display = 'none';
-        document.getElementById('mediaBar').style.display = 'none';
-        document.getElementById('thankYouCard').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        formContainer.style.display = "none";
+        successCard.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
-        alert("Không gửi được đơn, bạn thử lại nhé.");
-        btns.forEach(b => { b.disabled = false; });
-        updateNv2ButtonText();
+        showError("Không gửi được đơn lúc này. Bạn kiểm tra lại kết nối mạng hoặc đường dẫn nhận dữ liệu nhé.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gửi đơn ứng tuyển Gen 0";
       }
     });
+
+    submitAnotherBtn.addEventListener("click", () => {
+      form.reset();
+      updateRoleSection();
+      hideError();
+      successCard.style.display = "none";
+      formContainer.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    updateRoleSection();
   </script>
 </body>
 </html>
