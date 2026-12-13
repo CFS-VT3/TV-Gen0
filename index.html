@@ -6,14 +6,9 @@
   <title>[THPT Vũng Tàu Confession] Đơn Tuyển Thành Viên Gen 0</title>
   <style>
     :root {
-      /* === CHỈNH ẢNH BACKGROUND & BANNER TẠI ĐÂY === */
-      --bg-image: none;
-      --bg-position: center center;
-      --bg-size: cover;
-      --bg-overlay: rgba(240, 245, 255, 0.84);
-
-      --banner-image: none;
-      --banner-height: 165px;
+      /* === TÙY CHỈNH ĐỘ PHỦ NỀN & CHIỀU CAO BANNER === */
+      --bg-overlay: rgba(240, 245, 255, 0.72);
+      --banner-height: 170px;
       --banner-position: center center;
 
       /* === BẢNG MÀU === */
@@ -53,18 +48,19 @@
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
     }
 
+    /* Ảnh nền bg.jpg cùng thư mục với index.html */
     body::before {
-      background-image: url("bg.jpg");
       content: "";
       position: fixed;
       inset: 0;
       z-index: -2;
-      background-image: var(--bg-image);
-      background-position: var(--bg-position);
-      background-size: var(--bg-size);
+      background-image: url("bg.jpg");
+      background-position: center center;
+      background-size: cover;
       background-repeat: no-repeat;
     }
 
+    /* Lớp phủ sáng nhẹ để chữ dễ đọc */
     body::after {
       content: "";
       position: fixed;
@@ -89,31 +85,18 @@
       overflow: hidden;
     }
 
+    /* Ảnh banner.jpg cùng thư mục với index.html */
     .hero-banner {
-      background-image: url("banner.jpg");
+      display: block;
       width: calc(100% + 52px);
       height: var(--banner-height);
       margin: -28px -26px 22px -26px;
       background-color: var(--accent-soft);
-      background-image: var(--banner-image);
+      background-image: url("banner.jpg");
       background-position: var(--banner-position);
       background-size: cover;
       background-repeat: no-repeat;
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--navy);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    body.has-banner .hero-banner::before {
-      content: none;
-    }
-
-    .hero-banner:not([data-empty="false"])::before {
-      content: "Banner Gen 0 (gắn ảnh qua --banner-image)";
     }
 
     .pill {
@@ -439,7 +422,7 @@
       <form id="gen0Form" novalidate>
         <!-- PHẦN 1: MỞ ĐƠN & LIÊN HỆ -->
         <section class="card">
-          <div id="heroBanner" class="hero-banner" aria-hidden="true"></div>
+          <div id="heroBanner" class="hero-banner" aria-label="Banner tuyển thành viên Gen 0"></div>
           <span class="pill">THPT VŨNG TÀU CONFESSION • GEN 0</span>
           <h1>[THPT VŨNG TÀU CONFESSION] CHÍNH THỨC MỞ ĐƠN TUYỂN THÀNH VIÊN GEN 0</h1>
 
@@ -699,18 +682,6 @@ Tụi mình đã ghi nhận chiếc đơn cực kỳ tâm huyết này rồi. H�
         fields: ["designer_q1", "designer_q2", "designer_q3", "designer_drive"]
       }
     };
-
-    (function syncMediaClasses() {
-      const rootStyle = getComputedStyle(document.documentElement);
-      const bannerVal = rootStyle.getPropertyValue("--banner-image").trim();
-      const bannerEl = document.getElementById("heroBanner");
-      if (bannerVal && bannerVal !== "none") {
-        document.body.classList.add("has-banner");
-        bannerEl.setAttribute("data-empty", "false");
-      } else {
-        bannerEl.setAttribute("data-empty", "true");
-      }
-    })();
 
     const form = document.getElementById("gen0Form");
     const formContainer = document.getElementById("formContainer");
